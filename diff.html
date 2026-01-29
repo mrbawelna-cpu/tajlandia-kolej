@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+margin-bottom: 10px;
+border-radius: 8px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.route h3 { margin: 0 0 6px 0; }
+.train { font-size: 14px; margin-left: 10px; }
+</style>
+</head>
+<body>
+
+
+<div id="map"></div>
+<div id="panel">
+<h2>📅 Przykładowy rozkład pociągów (orientacyjny)</h2>
+
+
+<div class="route">
+<h3>Bangkok → Chiang Mai</h3>
+<div class="train">🚆 Dzienny: 08:30 → 19:30 (ok. 11 h)</div>
+<div class="train">🚆 Nocny sleeper: 18:40 → 07:15 (ok. 12,5 h)</div>
+<div class="train">💰 Cena: 230–1050 THB</div>
+</div>
+
+
+<div class="route">
+<h3>Bangkok → Surat Thani</h3>
+<div class="train">🚆 Dzienny: 07:30 → 18:30 (ok. 11 h)</div>
+<div class="train">🚆 Nocny sleeper: 19:30 → 06:00 (ok. 10,5 h)</div>
+<div class="train">💰 Cena: 216–1300 THB</div>
+</div>
+
+
+<div class="route">
+<h3>Bangkok → Nong Khai</h3>
+<div class="train">🚆 Dzienny: 09:00 → 19:00 (ok. 10 h)</div>
+<div class="train">🚆 Nocny sleeper: 20:00 → 06:30 (ok. 10,5 h)</div>
+<div class="train">💰 Cena: 210–1000 THB</div>
+</div>
+
+
+<div class="route">
+<h3>Bangkok → Ubon Ratchathani</h3>
+<div class="train">🚆 Dzienny: 06:00 → 17:00 (ok. 11 h)</div>
+<div class="train">🚆 Nocny sleeper: 19:00 → 06:00 (ok. 11 h)</div>
+<div class="train">💰 Cena: 205–1100 THB</div>
+</div>
+
+
+<div class="route">
+<h3>Bangkok → Ayutthaya</h3>
+<div class="train">🚆 Co 1–2 h • czas jazdy: ~1,5 h</div>
+<div class="train">💰 Cena: 15–35 THB</div>
+</div>
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([14.5, 101], 6);
+
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+attribution: '© OpenStreetMap'
+}).addTo(map);
+
+
+const cities = {
+Bangkok: [13.803, 100.548],
+ChiangMai: [18.796, 98.999],
+SuratThani: [9.141, 99.331],
+NongKhai: [17.878, 102.742],
+Ubon: [15.244, 104.871],
+Ayutthaya: [14.353, 100.568]
+};
+
+
+Object.entries(cities).forEach(([name, coords]) => {
+L.marker(coords).addTo(map).bindPopup(name);
+});
+
+
+function draw(a, b) {
+L.polyline([cities[a], cities[b]], { color: '#2563eb', weight: 4 }).addTo(map);
+}
+
+
+draw('Bangkok', 'ChiangMai');
+draw('Bangkok', 'SuratThani');
+draw('Bangkok', 'NongKhai');
+draw('Bangkok', 'Ubon');
+draw('Bangkok', 'Ayutthaya');
+</script>
+
+
+</body>
+</html>
